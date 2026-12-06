@@ -1,0 +1,97 @@
+0	Pitch	Una frase de concepto, género, plataforma, 3 pilares de diseño, 2 juegos comparables
+1	Core Loop	Diagrama del loop moment-to-moment (disparar → recargar → recoger power item → siguiente oleada) + loop de sesión (run de X min) + meta-loop (desbloqueos entre runs)
+2	Mecánicas	Una sub-sección por sistema: movimiento, combate, recarga, inventario, power items, stats, progresión
+3	Power Items	Tabla: ID, nombre, tipo (bonus/penalty/passive), efecto, duración, rareza, interacción con otras
+4	Controles	Mapeo completo de inputs (ver abajo)
+5	Enemigos y Bosses	Tipos, comportamientos, patrones de aparición, dificultad por oleada
+6	Armas	Tabla: ID, daño, cadencia, mag, tipo de recarga (swipe/tap/hold), unlock condition
+7	UI/UX	Flujo de pantallas (title → run → game over → meta screen), HUD, accesibilidad
+8	Arte y Audio	Estilo, paleta, mood de música, SFX clave
+9	Técnico	Motor, target FPS, performance budget, tamaño de build
+10	Scope y Milestones	Must-have / nice-to-have / cut list, definición de "done"
+
+--- checkpoint 06-12-26
+📋 Checkpoint — Dark_punk GDD v0.1
+Proyecto
+Género: Shooter 2D fast-action, mobile landscape
+Motor: Godot 4.x
+Canvas: 480×270 (sprites ×5 desde base 96×54)
+Loop: Run-based (reset al game over), power items con bonus/penalty/passive
+Disparo: Hitscan (sin proyectiles), circle query en posición del cursor
+Árbol de nodos
+GameController (Node)
+├── InputSystem (Node)
+├── AimCursor (Node2D)
+│   ├── Sprite (AnimatedSprite2D)
+│   └── AnimPlayer (AnimationPlayer)
+├── DataSystem (Node)
+└── DebugSystem (Node2D)
+
+GameScreenControl
+├── MarginContainer (HP)
+├── MarginContainer (Ammo)
+├── MarginContainer (Weapon)
+└── MarginContainer MainScreen  ← aim zone (160×140)
+	├── InitGame
+	├── UpgradeStats
+	├── EventStage
+	├── RoomStage
+	├── FloorStage
+	└── FloorIntro
+
+Decisiones de diseño clave
+Tema	Decisión
+Zonas de touch	Dos zonas: MOVE (izq, 140px) + ACTION (der, 140px). Centro muerto (200px). Intercambiables en runtime.
+Aim	Drag en MOVE → delta → cursor se mueve en aim zone (160×140). Sensibilidad ajustable.
+Disparo	Hitscan. Circle query en _aim_pos. Sin proyectiles.
+Recarga	Secuencia de gestos (HOLD, SWIPE_H, SWIPE_V, TAP) en una o ambas zonas. Sin deadline, sin fallo. Bonus por velocidad (par_time).
+Cursor	AnimatedSprite2D + AnimationPlayer. Shapes: cross, circle, dot, diamond. Glow via tween de modulate.
+Power items	Afectan cursor (sensitivity, speed, shape, glow, size), hit_radius, damage, etc.
+Debug	DebugSystem dibuja 3 rects: MOVE (verde), ACTION (naranja), AIM ZONE (magenta). F1 toggle.
+
+Estado del código
+Script	Estado
+input_system.gd	✅ Dos zonas (MOVE/ACTION), detección de gestos (TAP, HOLD, SWIPE_H, SWIPE_V), swapped, zones_changed signal
+aim_cursor.gd	✅ AnimatedSprite2D, AnimationPlayer para shapes, glow con tween, apply_modifier() / reset_modifiers(), get_aim_zone_rect()
+game_controller.gd	✅ Cablea Input→AimCursor (con wrappers que filtran por zona), push zonas a Debug
+debug_system.gd	✅ 3 rects, sin _process, queue_redraw() solo en update_zones()
+
+Bugs ya fixeados:
+
+_touch_start_pos inmutable (swipes se detectaban mal)
+Cancel de Android no emite gestos fantasma
+Args mismatch resuelto con wrappers en GameController
+Tween de glow se mata antes de crear otro
+_aim_zone accesible vía getter público
+Pendiente / Next steps
+#	Tarea
+1	Test en device: verificar que las zonas MOVE/ACTION responden y el cursor se mueve correctamente
+2	Joystick de movimiento del player (si el player se mueve, no solo el cursor)
+3	Sistema de recarga (ReloadPhase, secuencia por arma, bonus por velocidad) conectado a gesture_completed
+4	Weapon (fire, ammo, hit_radius, damage)
+5	DataSystem (stats, inventario, power items, meta-progresión)
+6	StageSystems (enemigos, oleadas, floor progression)
+7	UI/HUD (HP, ammo, weapon, power items activos)
+8	GDD completo (secciones 0-10 de la estructura)
+
+Valores de referencia
+Parámetro	Valor
+Viewport	480×270
+Move zone width	140 px
+Action zone width	140 px
+Aim zone	160×140
+Swipe min distance	30 px
+Tap max time	0.2s
+Hold min time	0.5s
+Base sensitivity	1.0
+Hit radius (disparo)	10 px (ajustable por power item)
+
+Buen trabajo, Miguel 🤘 — cuando vuelvas, empieza por el test en device del punto 1 y de ahí al joystick o a la recarga, lo que te apetezca.
+
+--- 06/12/26
+Resumen de cambios
+Antes						Ahora
+SWIPE_H / SWIPE_V			SWIPE_H_LR, SWIPE_H_RL, SWIPE_V_TB, SWIPE_V_BT
+HOLD: dist < 30px al final	HOLD: not drifted (máx 8px en cualquier momento del drag)
+absf() en dx/dy				Signo conservado → dirección
+Sin hold_max_drift			@export var hold_max_drift: float = 8.0

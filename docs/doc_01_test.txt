@@ -1,0 +1,48 @@
+gdd.01:
+Dark_punk 0.1
+---------------------
+Pitch: 
+	-Shooter,-Fast action 
+---------------------
+Controles
+	-Screen Mobile Inputs 
+---------------------
+Mecánicas
+	-Reload:
+		-(swipe, tap, pressed and more)
+	-Items:
+		-power items, those grand bonus/penalties to stats and/or passive abilities {
+			bonus/penalties stats: (-HP,weapon(damage,reload time,ammo mag))
+			passive abilities: (ej.
+	 		-small items on screen move towards player aim
+			-aim behaviour,the range, amount and/or shape 
+			-deal damage over time (poison, burn, curse) 
+			-bullet time, enemy speed increased
+				)}
+---------------------
+Power Items
+---------------------
+Enemigos y Bosses
+---------------------
+Armas
+---------------------
+UI/UX
+---------------------
+Arte y Audio
+---------------------
+Técnico	Motor
+---------------------
+Scope y Milestones
+---------------------
+	incentive player to aim
+	-Inventory, stats and progress resets on gameover
+
+	
+---------------------
+Core Loop
+	-Defeat enemies and bosses
+	-upgrade weapons and/or player stats
+	-unlock & equip weapons with their own stats and ammo
+	-manage inventory consumable items, slots to equip power items  
+---------------------
+	-

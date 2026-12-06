@@ -1,0 +1,531 @@
+[gd_scene format=3 uid="uid://pj0y40rstpuh"]
+
+[ext_resource type="Texture2D" uid="uid://kokad6gjvnvk" path="res://sprites/game_panels/mob_screen.png" id="1_t7x7o"]
+[ext_resource type="Texture2D" uid="uid://c0242rq10e42k" path="res://sprites/game_panels/punk_panel.png" id="2_t7x7o"]
+[ext_resource type="Texture2D" uid="uid://c1d5i4p15g8vx" path="res://sprites/game_panels/weapon_panel.png" id="3_67rlu"]
+[ext_resource type="Texture2D" uid="uid://dkfykam65valx" path="res://sprites/game_panels/ammo_panel.png" id="3_nfo60"]
+[ext_resource type="Texture2D" uid="uid://d0myt0mwuakt5" path="res://sprites/game_panels/hp_panel.png" id="4_67rlu"]
+[ext_resource type="Texture2D" uid="uid://bsdkxq5wtlho2" path="res://sprites/HUD_interface/progress_bar_mobs_FULL_PINK.png" id="4_t7x7o"]
+[ext_resource type="Texture2D" uid="uid://bv5yh17hkbmft" path="res://sprites/HUD_interface/progress_bar_ammo_FULL_PINK.png" id="5_t7x7o"]
+[ext_resource type="Script" uid="uid://ndq7ej3v3fy5" path="res://scripts/controllers/game_controller.gd" id="8_08a8o"]
+[ext_resource type="Texture2D" uid="uid://bjjvrcvfnl1le" path="res://sprites/HUD_interface/pink_gun.png" id="8_axk8o"]
+[ext_resource type="Texture2D" uid="uid://bw6x0cvw11aio" path="res://sprites/HUD_interface/Spritesheet-emulator_machine_ingame_bullet.png" id="8_gqvcn"]
+[ext_resource type="Script" uid="uid://cqo64bsaua7r" path="res://scripts/systems/weapon_system.gd" id="9_cn4fn"]
+[ext_resource type="Texture2D" uid="uid://bjtxcjrr2e7pm" path="res://sprites/HUD_interface/hp_hearts.png" id="9_m1xtx"]
+[ext_resource type="Script" uid="uid://d3ap7jia253t1" path="res://scripts/systems/data_system.gd" id="9_rcl6p"]
+[ext_resource type="Script" uid="uid://ckhs45xhguoft" path="res://scripts/systems/input_system.gd" id="10_53fvs"]
+[ext_resource type="Script" uid="uid://t6r6k6m7qx2p" path="res://scripts/systems/stage_system.gd" id="11_d4yd5"]
+[ext_resource type="Texture2D" uid="uid://dokg36uxmfnkq" path="res://sprites/HUD_interface/hp_bits.png" id="11_m1xtx"]
+[ext_resource type="Script" uid="uid://cj1ejay4aewit" path="res://scripts/systems/debug_system.gd" id="12_rcl6p"]
+[ext_resource type="Texture2D" uid="uid://dxyu8susjuoeu" path="res://sprites/stages/init_game/game_tittle/Sprite-emulator_machine_ingame_text_gametitle.png" id="12_tndmb"]
+[ext_resource type="Script" uid="uid://bi7ixuw1tc2kp" path="res://scripts/aim_cursor.gd" id="13_53fvs"]
+[ext_resource type="Texture2D" uid="uid://s7i8tri51e3p" path="res://sprites/stages/init_game/game_tittle/Sprite-emulator_machine_ingame_text_central_particles_gametitle_test02.png" id="13_pynlt"]
+[ext_resource type="Texture2D" uid="uid://d5bnxwtu11qx" path="res://sprites/game_panels/pointer.png" id="14_d4yd5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cn4fn"]
+atlas = ExtResource("14_d4yd5")
+region = Rect2(7, 0, 7, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w3ga1"]
+atlas = ExtResource("14_d4yd5")
+region = Rect2(0, 0, 7, 7)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sdhfp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cn4fn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w3ga1")
+}],
+"loop": 1,
+"name": &"cross",
+"speed": 5.0
+}]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ycj30"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pjo2y"]
+atlas = ExtResource("8_gqvcn")
+region = Rect2(0, 0, 3, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tndmb"]
+atlas = ExtResource("8_gqvcn")
+region = Rect2(3, 0, 3, 5)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ql73s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pjo2y")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tndmb")
+}],
+"loop": 1,
+"name": &"ammo_panel_sprite",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ljkt"]
+atlas = ExtResource("8_axk8o")
+region = Rect2(0, 0, 14, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oeq8l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ljkt")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pynlt"]
+atlas = ExtResource("9_m1xtx")
+region = Rect2(0, 0, 5, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xeirr"]
+atlas = ExtResource("9_m1xtx")
+region = Rect2(5, 0, 5, 5)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_v0s4m"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pynlt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xeirr")
+}],
+"loop": 1,
+"name": &"hp_heart_toggle",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_08a8o"]
+atlas = ExtResource("11_m1xtx")
+region = Rect2(0, 0, 1, 2)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rcl6p"]
+atlas = ExtResource("11_m1xtx")
+region = Rect2(1, 0, 1, 2)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_f8g5o"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_08a8o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rcl6p")
+}],
+"loop": 1,
+"name": &"hp_bits_toggle",
+"speed": 5.0
+}]
+
+[node name="GameCore" type="Node2D" unique_id=817554756]
+
+[node name="Background" type="ColorRect" parent="." unique_id=634362671]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 480.0
+offset_bottom = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.21568628, 0.12156863, 0.18431373, 1)
+
+[node name="PanelsSpriteGroup" type="Node2D" parent="." unique_id=1021882361]
+
+[node name="MobScreen" type="Sprite2D" parent="PanelsSpriteGroup" unique_id=1308825595]
+scale = Vector2(5, 5)
+texture = ExtResource("1_t7x7o")
+centered = false
+
+[node name="PunkScreen" type="Sprite2D" parent="PanelsSpriteGroup" unique_id=295867539]
+scale = Vector2(5, 5)
+texture = ExtResource("2_t7x7o")
+centered = false
+
+[node name="AmmoScreen" type="Sprite2D" parent="PanelsSpriteGroup" unique_id=1687100352]
+scale = Vector2(5, 5)
+texture = ExtResource("3_nfo60")
+centered = false
+
+[node name="WeaponScreen" type="Sprite2D" parent="PanelsSpriteGroup" unique_id=1925300448]
+scale = Vector2(5, 5)
+texture = ExtResource("3_67rlu")
+centered = false
+
+[node name="HpScreen" type="Sprite2D" parent="PanelsSpriteGroup" unique_id=2139790986]
+scale = Vector2(5, 5)
+texture = ExtResource("4_67rlu")
+centered = false
+
+[node name="ProgressBarsControl" type="Control" parent="." unique_id=1699650930]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ProgressBarMobs" type="TextureProgressBar" parent="ProgressBarsControl" unique_id=1491375591]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 235.0
+offset_right = 216.0
+offset_bottom = 236.0
+scale = Vector2(5, 5)
+value = 100.0
+texture_progress = ExtResource("4_t7x7o")
+
+[node name="ProgressBarAmmo" type="TextureProgressBar" parent="ProgressBarsControl" unique_id=251142337]
+layout_mode = 0
+offset_left = 25.0
+offset_top = 95.0
+offset_right = 42.0
+offset_bottom = 96.0
+scale = Vector2(5, 5)
+value = 100.0
+texture_progress = ExtResource("5_t7x7o")
+
+[node name="GameController" type="Node" parent="." unique_id=459616733]
+script = ExtResource("8_08a8o")
+
+[node name="WeaponSystem" type="Node" parent="GameController" unique_id=1243961671]
+script = ExtResource("9_cn4fn")
+
+[node name="DataSystem" type="Node" parent="GameController" unique_id=1224737462]
+script = ExtResource("9_rcl6p")
+
+[node name="InputSystem" type="Node" parent="GameController" unique_id=717023851]
+script = ExtResource("10_53fvs")
+hold_confirm_time = 1.0
+
+[node name="StageSystem" type="Node" parent="GameController" unique_id=180682173]
+script = ExtResource("11_d4yd5")
+
+[node name="DebugSystem" type="Node2D" parent="GameController" unique_id=1172012237]
+script = ExtResource("12_rcl6p")
+
+[node name="AimCursor" type="Node2D" parent="GameController" unique_id=1151155361]
+script = ExtResource("13_53fvs")
+
+[node name="AimSprite" type="AnimatedSprite2D" parent="GameController/AimCursor" unique_id=501895477]
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_sdhfp")
+animation = &"cross"
+
+[node name="AnimPlayer" type="AnimationPlayer" parent="GameController/AimCursor/AimSprite" unique_id=40558464]
+
+[node name="GameScreenControl" type="Control" parent="." unique_id=979980226]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 480.0
+offset_bottom = 270.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AmmoMargin" type="MarginContainer" parent="GameScreenControl" unique_id=555659981]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 55.0
+offset_right = 115.0
+offset_bottom = 90.0
+
+[node name="AmmoHBox" type="HBoxContainer" parent="GameScreenControl/AmmoMargin" unique_id=1310710748]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 5)
+theme_override_constants/separation = -5
+
+[node name="AmmoPanel" type="Panel" parent="GameScreenControl/AmmoMargin/AmmoHBox" unique_id=518662550]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+offset_transform_enabled = true
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ycj30")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GameScreenControl/AmmoMargin/AmmoHBox/AmmoPanel" unique_id=1795674290]
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_ql73s")
+animation = &"ammo_panel_sprite"
+centered = false
+
+[node name="AmmoPanel2" type="Panel" parent="GameScreenControl/AmmoMargin/AmmoHBox" unique_id=568106173]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ycj30")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GameScreenControl/AmmoMargin/AmmoHBox/AmmoPanel2" unique_id=1500411874]
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_ql73s")
+animation = &"ammo_panel_sprite"
+frame = 1
+centered = false
+
+[node name="AmmoPanel3" type="Panel" parent="GameScreenControl/AmmoMargin/AmmoHBox" unique_id=1167605720]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ycj30")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GameScreenControl/AmmoMargin/AmmoHBox/AmmoPanel3" unique_id=275391825]
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_ql73s")
+animation = &"ammo_panel_sprite"
+frame = 1
+centered = false
+
+[node name="AmmoPanel4" type="Panel" parent="GameScreenControl/AmmoMargin/AmmoHBox" unique_id=196492632]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ycj30")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GameScreenControl/AmmoMargin/AmmoHBox/AmmoPanel4" unique_id=25756001]
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_ql73s")
+animation = &"ammo_panel_sprite"
+frame = 1
+centered = false
+
+[node name="AmmoPanel5" type="Panel" parent="GameScreenControl/AmmoMargin/AmmoHBox" unique_id=1838509505]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ycj30")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GameScreenControl/AmmoMargin/AmmoHBox/AmmoPanel5" unique_id=1518245648]
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_ql73s")
+animation = &"ammo_panel_sprite"
+frame = 1
+centered = false
+
+[node name="AmmoPanel6" type="Panel" parent="GameScreenControl/AmmoMargin/AmmoHBox" unique_id=1974859750]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ycj30")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GameScreenControl/AmmoMargin/AmmoHBox/AmmoPanel6" unique_id=117330393]
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_ql73s")
+animation = &"ammo_panel_sprite"
+frame = 1
+centered = false
+
+[node name="WeaponMargin" type="MarginContainer" parent="GameScreenControl" unique_id=1326889382]
+layout_mode = 0
+offset_left = 55.0
+offset_top = 135.0
+offset_right = 125.0
+offset_bottom = 175.0
+
+[node name="CurrentWeaponSprite" type="AnimatedSprite2D" parent="GameScreenControl/WeaponMargin" unique_id=1089622920]
+position = Vector2(35, 20)
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_oeq8l")
+
+[node name="HpMargin" type="MarginContainer" parent="GameScreenControl" unique_id=933089952]
+layout_mode = 0
+offset_left = 360.0
+offset_top = 210.0
+offset_right = 420.0
+offset_bottom = 245.0
+
+[node name="HpHBox" type="HBoxContainer" parent="GameScreenControl/HpMargin" unique_id=1508368759]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 5)
+theme_override_constants/separation = 5
+
+[node name="HpHeartPanel" type="Panel" parent="GameScreenControl/HpMargin/HpHBox" unique_id=2115909099]
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ycj30")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GameScreenControl/HpMargin/HpHBox/HpHeartPanel" unique_id=2034020776]
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_v0s4m")
+animation = &"hp_heart_toggle"
+centered = false
+
+[node name="HpBox" type="BoxContainer" parent="GameScreenControl/HpMargin/HpHBox" unique_id=905087249]
+layout_mode = 2
+offset_transform_enabled = true
+theme_override_constants/separation = 0
+vertical = true
+
+[node name="HpHeartPanel2" type="Panel" parent="GameScreenControl/HpMargin/HpHBox/HpBox" unique_id=183926378]
+visible = false
+custom_minimum_size = Vector2(25, 0)
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ycj30")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GameScreenControl/HpMargin/HpHBox/HpBox/HpHeartPanel2" unique_id=154215625]
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_v0s4m")
+animation = &"hp_heart_toggle"
+centered = false
+
+[node name="HpBitBox2" type="BoxContainer" parent="GameScreenControl/HpMargin/HpHBox/HpBox" unique_id=1548984784]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+offset_transform_enabled = true
+
+[node name="HpBitPanel4" type="Panel" parent="GameScreenControl/HpMargin/HpHBox/HpBox/HpBitBox2" unique_id=1557657766]
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ycj30")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GameScreenControl/HpMargin/HpHBox/HpBox/HpBitBox2/HpBitPanel4" unique_id=1408782885]
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_f8g5o")
+animation = &"hp_bits_toggle"
+centered = false
+
+[node name="HpBitPanel5" type="Panel" parent="GameScreenControl/HpMargin/HpHBox/HpBox/HpBitBox2" unique_id=2077176768]
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ycj30")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GameScreenControl/HpMargin/HpHBox/HpBox/HpBitBox2/HpBitPanel5" unique_id=256924458]
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_f8g5o")
+animation = &"hp_bits_toggle"
+centered = false
+
+[node name="HpBitPanel6" type="Panel" parent="GameScreenControl/HpMargin/HpHBox/HpBox/HpBitBox2" unique_id=1581160936]
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ycj30")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GameScreenControl/HpMargin/HpHBox/HpBox/HpBitBox2/HpBitPanel6" unique_id=1990742259]
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_f8g5o")
+animation = &"hp_bits_toggle"
+centered = false
+
+[node name="HpBitBox" type="BoxContainer" parent="GameScreenControl/HpMargin/HpHBox/HpBox" unique_id=263083361]
+custom_minimum_size = Vector2(0, 15)
+layout_mode = 2
+offset_transform_enabled = true
+
+[node name="HpBitPanel" type="Panel" parent="GameScreenControl/HpMargin/HpHBox/HpBox/HpBitBox" unique_id=421872105]
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ycj30")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GameScreenControl/HpMargin/HpHBox/HpBox/HpBitBox/HpBitPanel" unique_id=1693400916]
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_f8g5o")
+animation = &"hp_bits_toggle"
+centered = false
+
+[node name="HpBitPanel2" type="Panel" parent="GameScreenControl/HpMargin/HpHBox/HpBox/HpBitBox" unique_id=512593160]
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ycj30")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GameScreenControl/HpMargin/HpHBox/HpBox/HpBitBox/HpBitPanel2" unique_id=1918950541]
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_f8g5o")
+animation = &"hp_bits_toggle"
+centered = false
+
+[node name="HpBitPanel3" type="Panel" parent="GameScreenControl/HpMargin/HpHBox/HpBox/HpBitBox" unique_id=700548550]
+custom_minimum_size = Vector2(5, 0)
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ycj30")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GameScreenControl/HpMargin/HpHBox/HpBox/HpBitBox/HpBitPanel3" unique_id=958529714]
+scale = Vector2(5, 5)
+sprite_frames = SubResource("SpriteFrames_f8g5o")
+animation = &"hp_bits_toggle"
+centered = false
+
+[node name="MainScreenMargin" type="MarginContainer" parent="GameScreenControl" unique_id=322220258]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 50.0
+offset_right = 320.0
+offset_bottom = 190.0
+
+[node name="CurrentStage_" type="Node2D" parent="GameScreenControl/MainScreenMargin" unique_id=1690130005]
+
+[node name="InitGame" type="Node2D" parent="GameScreenControl/MainScreenMargin/CurrentStage_" unique_id=1609032808]
+
+[node name="TitleGroup" type="Node2D" parent="GameScreenControl/MainScreenMargin/CurrentStage_/InitGame" unique_id=1793766768]
+visible = false
+
+[node name="LettersTitle" type="Sprite2D" parent="GameScreenControl/MainScreenMargin/CurrentStage_/InitGame/TitleGroup" unique_id=1725187550]
+scale = Vector2(5, 5)
+texture = ExtResource("12_tndmb")
+centered = false
+
+[node name="DecorationsTitle" type="Sprite2D" parent="GameScreenControl/MainScreenMargin/CurrentStage_/InitGame/TitleGroup" unique_id=812991171]
+position = Vector2(82.5, 75)
+scale = Vector2(5, 5)
+texture = ExtResource("13_pynlt")
+
+[node name="InitMenuGroup" type="Control" parent="GameScreenControl/MainScreenMargin/CurrentStage_/InitGame" unique_id=1224997611]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 160.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MenuMargin" type="MarginContainer" parent="GameScreenControl/MainScreenMargin/CurrentStage_/InitGame/InitMenuGroup" unique_id=1568934281]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ButtonsBox" type="BoxContainer" parent="GameScreenControl/MainScreenMargin/CurrentStage_/InitGame/InitMenuGroup/MenuMargin" unique_id=852281311]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+vertical = true
+
+[node name="StartButton" type="Button" parent="GameScreenControl/MainScreenMargin/CurrentStage_/InitGame/InitMenuGroup/MenuMargin/ButtonsBox" unique_id=123396162]
+layout_mode = 2
+text = "START GAME"
+
+[node name="LoadButton" type="Button" parent="GameScreenControl/MainScreenMargin/CurrentStage_/InitGame/InitMenuGroup/MenuMargin/ButtonsBox" unique_id=968310032]
+layout_mode = 2
+text = "LOAD"
+
+[node name="OptionsButton" type="Button" parent="GameScreenControl/MainScreenMargin/CurrentStage_/InitGame/InitMenuGroup/MenuMargin/ButtonsBox" unique_id=1104979562]
+layout_mode = 2
+text = "OPTIONS"
+
+[node name="UpgradeStats" type="Node2D" parent="GameScreenControl/MainScreenMargin/CurrentStage_" unique_id=1756206362]
+position = Vector2(-160, -50)
+
+[node name="FloorIntro" type="Node2D" parent="GameScreenControl/MainScreenMargin/CurrentStage_" unique_id=1644796332]
+position = Vector2(-160, -50)
+
+[node name="FloorStage" type="Node2D" parent="GameScreenControl/MainScreenMargin/CurrentStage_" unique_id=1565359335]
+position = Vector2(-160, -50)
+
+[node name="RoomStage" type="Node2D" parent="GameScreenControl/MainScreenMargin/CurrentStage_" unique_id=1117128565]
+position = Vector2(-160, -50)

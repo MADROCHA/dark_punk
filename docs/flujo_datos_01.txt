@@ -1,0 +1,106 @@
+
+-
+
+├── GameController (Node)
+├────	InputSystem (Node)
+├────	AimCursor (Node2D)              — posición + visual. Emite aim_updated(pos)
+├────	Data (Node)
+├────	DebugSystem (Node2D)
+
+├── GameScreenControl
+│ --	marginContainer hp 
+│ --	marginContainer ammo
+│ --	marginContainer weapon
+├── 	marginContainer main screen -donde de mueve el cursor pointer cruceta, y donde dispara y demas  *
+		├── currentStage  2d nodes         
+			├── initGame -pantalla Start habitual          
+			├── upgradeStats - 
+			├── eventStage - puede ser un miniJuego, un enemigo sorpresa, una tienda, objetos de distinta rareza, puzzles opcionales
+			├── room stage - pensandp si sirve como checkpoint, para curarte, gestionar/pausar el juego ,
+			├── FloorStage - aqui ocurre la accion de recargar disparar, enemigos etc
+			└── FloorIntro - momento con una breve animacion de un sprite - un cartel con el nºde stage-floor - ej. 1-4, piso 1 planta 4    
+			
+	la idea es que currentStage add.child e instancias las escenas que se ven el flujo,
+ 	no hace falta cargarlas todas a la vez, se puede hacer un sistema de load y unload/free
+ 	para gestionar las escenas cuando entran y salen.
+	
+-- 6/12/26
+--
+Mecánicas clave
+Disparo: Presionar ACTION = disparar (inmediato, como gatillo). Hitscan, sin proyectiles.
+Recarga: Mantener ACTION 0.8s (0.5 buffer + 0.3 confirm) sin drift > 8px → secuencia de gestos por arma. Sin deadline, sin fallo.
+Ammo: Cada arma su mag. Reservas compartidas por tipo. auto_reload opcional.
+Cursor: Mueve por delta del drag en MOVE. Clamp a aim zone. Sensibilidad/modificadores por power items.
+Zonas intercambiables: swapped flag, set_full_zone(), reset_full_zone().
+--
+feat: input system, aim cursor, weapon system, debug overlay
+
+- InputSystem: dual touch zones (MOVE/ACTION), directional gestures
+  (TAP, SWIPE_H_LR/RL, SWIPE_V_TB/BT), hold with buffer+confirm+drift,
+  zone swap, zones_changed signal
+- AimCursor: AnimatedSprite2D + AnimationPlayer, delta-based movement
+  clamped to aim zone, apply_modifier/reset_modifiers API for power items
+- WeaponSystem: fire on touch_started (trigger model), reload via
+  gesture sequence per weapon, multi-weapon with per-weapon mag,
+  shared reserves by ammo type (bullet/shell/energy), auto_reload export
+- GameController: signal wiring (Input→AimCursor, Input→Weapon,
+  Weapon→Debug), hold_phase_changed connected for real-time debug
+- DebugSystem: 3 zone overlays (green/orange/magenta), weapon info
+  panel, hold phase indicator, F1 toggle
+- Canvas: 480x270, sprites x5 from 96x54 base
+
+-- Hold Timer(Reload) — Flujo 6/12/26
+┌─────────────────────────────────────────────────────────────────────────┐
+│  DEDO TOCA ACTION                                                       │
+│    │                                                                    │
+│    ├── touch_started.emit(pos, "ACTION")                               │
+│    │     → WeaponSystem._try_fire() → dispara si ammo > 0              │
+│    │                                                                    │
+│    ├── _set_hold_phase(1) → "buffer..."                                │
+│    │     → hold_phase_changed(1) → DebugSystem update                  │
+│    │                                                                    │
+│    └── Timer A arranca (hold_trigger_time = 0.5s)                      │
+│                                                                        │
+│  ┌─ DEDO SUELTA antes de 0.5s ─────────────────────────────────────┐   │
+│  │   _cancel_action_hold()                                          │   │
+│  │     → _set_hold_phase(0) → "idle"                                │   │
+│  │     → Timer A disconnect                                         │   │
+│  │     → _detect_gesture → "TAP" (se ignora en WeaponSystem)        │   │
+│  └──────────────────────────────────────────────────────────────────┘   │
+│                                                                        │
+│  ┌─ DEDO DRIFTS > 8px ─────────────────────────────────────────────┐   │
+│  │   _cancel_action_hold()                                          │   │
+│  │     → _set_hold_phase(0) → "idle"                                │   │
+│  │     → Timers disconnect                                          │   │
+│  │     → No recarga                                                 │   │
+│  └──────────────────────────────────────────────────────────────────┘   │
+│                                                                        │
+│  Timer A expira (0.5s) — dedo sigue ahí, sin drift                     │
+│    │                                                                    │
+│    ├── _set_hold_phase(2) → "CONFIRMING"                               │
+│    │     → hold_phase_changed(2) → DebugSystem update                  │
+│    │                                                                    │
+│    └── Timer B arranca (hold_confirm_time = 0.3s)                     │
+│                                                                        │
+│  ┌─ DEDO SUELTA o DRIFTS durante confirm ──────────────────────────┐   │
+│  │   _cancel_action_hold()                                          │   │
+│  │     → _set_hold_phase(0) → "idle"                                │   │
+│  │     → Timer B disconnect                                         │   │
+│  │     → No recarga (ventana de arrepentimiento)                    │   │
+│  └──────────────────────────────────────────────────────────────────┘   │
+│                                                                        │
+│  Timer B expira (0.3s) — dedo sigue ahí, sin drift                     │
+│    │                                                                    │
+│    ├── _action_hold_fired = true                                       │
+│    ├── _set_hold_phase(3) → "RELOAD!"                                  │
+│    │     → hold_phase_changed(3) → DebugSystem update                  │
+│    │                                                                    │
+│    └── gesture_completed.emit("HOLD", "ACTION")                        │
+│          → WeaponSystem._on_gesture("HOLD", "ACTION")                   │
+│            → _start_reload() → is_reloading = true                     │
+│              → Secuencia: SWIPE_H_LR → SWIPE_V_BT → TAP                │
+│                                                                        │
+│  DEDO SUELTA (cuando quiera, ya está recargando)                       │
+│    → _cancel_action_hold() → _set_hold_phase(0) → "idle"               │
+│    → WeaponSystem no se afecta (is_reloading sigue true)               │
+└─────────────────────────────────────────────────────────────────────────┘   
